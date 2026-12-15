@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crank-Arm Bicycle Power Meter Design · Suman Uswatte</title>
+<meta name="description" content="A paper design for a crank-arm power meter that measures the power a cyclist puts into the drivetrain, in watts. Four strain gauges on the left crank arm form a full Wheatstone bridge to measure torque, a MEMS IMU measures crank angular velocity, and a Hall effect sensor adds a backup cadence signal, for an estimated system cost of about $95, well below commercial crank-arm meters.">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body><header class="topbar">
+  <a class="brand" href="../index.html"><span class="brand-mark">SU</span> Suman Uswatte</a>
+  <button class="menu" aria-label="Open menu" aria-expanded="false">Menu</button>
+  <nav class="links">
+    <a href="../index.html#about">About</a>
+    <a href="../index.html#experience">Experience</a>
+    <a href="../index.html#projects">Projects</a>
+    <a href="../index.html#skills">Skills</a>
+    <a href="../index.html#leadership">Leadership</a>
+    <a href="../index.html#contact">Contact</a>
+    <a class="ext" href="../Suman_Uswatte_Resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
+    <a class="ext" href="https://www.linkedin.com/in/suman-uswatte-11784b298" target="_blank" rel="noopener">LinkedIn ↗</a>
+  </nav>
+</header>
+<main class="proj">
+  <a class="back mono" href="../index.html#projects">← All projects</a>
+  <div class="card-top"><span class="tag status complete">Complete</span><span class="tag">Team project</span><span class="mono dim">P-10</span></div>
+  <h1>Crank-Arm Bicycle Power Meter Design</h1>
+  <p class="ctx">MECH 3050 Measurement &amp; Instrumentation · Auburn University · Oct – Dec 2026</p>
+  <p class="team mono dim">Team of three</p>
+  <div class="chips"><span class="chip">Strain Gauges</span><span class="chip">Wheatstone Bridge</span><span class="chip">IMU</span><span class="chip">Hall Effect Sensor</span><span class="chip">Sensor Selection</span><span class="chip">Signal Conditioning</span></div>
+  <div class="kf"><div><b>~$95</b><span>Estimated system cost</span></div><div><b>$200–$500+</b><span>Commercial crank-arm meters</span></div><div><b>4</b><span>Strain gauges in a full bridge</span></div><div><b>1000 N</b><span>Design max pedal force</span></div></div>
+  <p class="lede">A paper design for a crank-arm power meter that measures the power a cyclist puts into the drivetrain, in watts. Four strain gauges on the left crank arm form a full Wheatstone bridge to measure torque, a MEMS IMU measures crank angular velocity, and a Hall effect sensor adds a backup cadence signal, for an estimated system cost of about $95, well below commercial crank-arm meters.</p>
+  
+  
+  <h2 class="bd-title">Step-by-step breakdown</h2>
+  <ol class="steps"><li><span class="mono step-n">Step 1</span><h3>Background</h3><p>Power is crank torque times angular velocity, and it responds instantly to effort, unlike speed or heart rate. After comparing spider, hub, pedal, and crank-arm meters, we chose a single-sided crank-arm design for its low cost and easy installation.</p></li><li><span class="mono step-n">Step 2</span><h3>Torque sensing</h3><p>Four Micro-Measurements CEA-13-125UNA-350 foil gauges (350 Ω, gauge factor about 2.1) bond to the left crank arm about 40 mm from the spindle, two on the leading face and two on the trailing face, in a full bridge excited at 3.3 V so temperature and axial loads cancel out. Modeling the crank as a 170 mm 7075-T6 beam, the design handles a 1000 N standing-sprint pedal force at about one-seventh of yield.</p></li><li><span class="mono step-n">Step 3</span><h3>Angular velocity</h3><p>An STMicroelectronics LSM6DS3TR-C 6-axis IMU sits in a machined slot in the crank arm, with its gyroscope axis aligned to crank rotation, and draws about 0.9 mA.</p></li><li><span class="mono step-n">Step 4</span><h3>Backup cadence</h3><p>A Texas Instruments DRV5032 Hall effect sensor on the chainstay detects an 8 x 3 mm magnet on the crank arm and counts passes over 5 s windows. At 5.7 µA, it could theoretically run for about 36 months on a coin cell.</p></li><li><span class="mono step-n">Step 5</span><h3>Signal processing</h3><p>A microcontroller combines strain, acceleration, angular velocity, and magnet timing to compute power, leaning more on the Hall sensor when rough terrain makes the gyroscope less reliable.</p></li><li><span class="mono step-n">Step 6</span><h3>Cost</h3><p>Gauges ($53.52), IMU ($5.68), Hall sensor ($0.35), and about $35 for the controller and other parts bring the system to $94.55, compared with roughly $200 to over $500 for commercial crank-arm power meters.</p></li></ol>
+  
+  <nav class="pager">
+    <a href="chamber-storage-locker.html"><span class="mono dim">← Previous</span>Automated Chamber Storage Locker</a>
+    <a href="slider-bearing-tribology.html" class="r"><span class="mono dim">Next →</span>Dry-Contact Slider Bearing Design</a>
+  </nav>
+</main><footer class="foot"><span>Suman Uswatte · Mechanical Engineering · Auburn University</span><span class="mono">© 2027</span></footer>
+<script src="../js/site.js"></script>
+</body>
+</html>

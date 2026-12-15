@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IMU Bias Estimation for GNSS-Denied Navigation · Suman Uswatte</title>
+<meta name="description" content="An inertial navigation system drifts without bound when GPS is lost, and cheaper sensors drift faster. We compared three ways to limit that error using only onboard data: bias estimation from stationary periods, velocity resets at detected stops (ZUPT), and forward-backward smoothing between stops. Each method was applied to an automotive-grade, an industrial-grade (VectorNav VN-100), and a tactical-grade fiber-optic (KVH 1750) IMU on an autonomous Lincoln MKZ and scored against GPS truth.">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body><header class="topbar">
+  <a class="brand" href="../index.html"><span class="brand-mark">SU</span> Suman Uswatte</a>
+  <button class="menu" aria-label="Open menu" aria-expanded="false">Menu</button>
+  <nav class="links">
+    <a href="../index.html#about">About</a>
+    <a href="../index.html#experience">Experience</a>
+    <a href="../index.html#projects">Projects</a>
+    <a href="../index.html#skills">Skills</a>
+    <a href="../index.html#leadership">Leadership</a>
+    <a href="../index.html#contact">Contact</a>
+    <a class="ext" href="../Suman_Uswatte_Resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
+    <a class="ext" href="https://www.linkedin.com/in/suman-uswatte-11784b298" target="_blank" rel="noopener">LinkedIn ↗</a>
+  </nav>
+</header>
+<main class="proj">
+  <a class="back mono" href="../index.html#projects">← All projects</a>
+  <div class="card-top"><span class="tag status complete">Complete</span><span class="tag">Team project</span><span class="mono dim">P-02</span></div>
+  <h1>IMU Bias Estimation for GNSS-Denied Navigation</h1>
+  <p class="ctx">Navigation &amp; Guidance Systems · Auburn University · Nov 2026</p>
+  <p class="team mono dim">Team of four</p>
+  <div class="chips"><span class="chip">MATLAB</span><span class="chip">Inertial Navigation</span><span class="chip">ZUPT</span><span class="chip">Bias Estimation</span><span class="chip">Smoothing</span><span class="chip">GPS Truth Comparison</span></div>
+  <div class="kf"><div><b>481 → 1.5 m</b><span>VN-100 final horizontal error</span></div><div><b>538 → 12 m</b><span>Automotive IMU final error</span></div><div><b>22.4 → 1.2 m</b><span>Tactical KVH final error</span></div><div><b>8 of 8</b><span>Stops found with wheel speed</span></div></div>
+  <p class="lede">An inertial navigation system drifts without bound when GPS is lost, and cheaper sensors drift faster. We compared three ways to limit that error using only onboard data: bias estimation from stationary periods, velocity resets at detected stops (ZUPT), and forward-backward smoothing between stops. Each method was applied to an automotive-grade, an industrial-grade (VectorNav VN-100), and a tactical-grade fiber-optic (KVH 1750) IMU on an autonomous Lincoln MKZ and scored against GPS truth.</p>
+  
+  <div class="gallery"><figure><img src="../images/nav-results-17.jpg" alt="Wheel-speed stop detection vs. GPS-speed truth: 8 of 8 stops found" loading="lazy"><figcaption>Wheel-speed stop detection vs. GPS-speed truth: 8 of 8 stops found</figcaption></figure><figure><img src="../images/nav-results-13.jpg" alt="IMU-only stop detection vs. wheel-speed truth" loading="lazy"><figcaption>IMU-only stop detection vs. wheel-speed truth</figcaption></figure><figure><img src="../images/nav-results-18.jpg" alt="Trajectories with wheel-speed stop detection vs. GPS" loading="lazy"><figcaption>Trajectories with wheel-speed stop detection vs. GPS</figcaption></figure><figure><img src="../images/nav-results-15.jpg" alt="Trajectories with IMU-only stop detection" loading="lazy"><figcaption>Trajectories with IMU-only stop detection</figcaption></figure><figure><img src="../images/nav-results-16.jpg" alt="Horizontal position error over time, by method" loading="lazy"><figcaption>Horizontal position error over time, by method</figcaption></figure></div>
+  <h2 class="bd-title">Step-by-step breakdown</h2>
+  <ol class="steps"><li><span class="mono step-n">Step 1</span><h3>Data pipeline</h3><p>Logged raw data directly off each IMU to CSV files, then processed and analyzed everything in MATLAB.</p></li><li><span class="mono step-n">Step 2</span><h3>Frame alignment</h3><p>Rotated each IMU into a common body frame (the VN-100 was mounted on its side) and converted GPS from Earth-centered coordinates to a local East-North-Up frame so INS and GPS positions could be compared directly.</p></li><li><span class="mono step-n">Step 3</span><h3>Strapdown mechanization</h3><p>Integrated bias-corrected gyro and accelerometer data to propagate attitude, velocity, and position.</p></li><li><span class="mono step-n">Step 4</span><h3>Stop detection</h3><p>Detected stationary periods two ways: an IMU-only statistic on accelerometer and gyro variance, and wheel speed. IMU-only detection found 4 of 8 stops on the KVH and VN-100 and 6 of 8 on the automotive IMU, and also flagged some false stops where the IMU looked still while the wheels were turning. Wheel-speed detection found all 8 stops on every IMU.</p></li><li><span class="mono step-n">Step 5</span><h3>Correction methods</h3><p>At each stop: reset velocity to zero (ZUPT), estimated gyro and accelerometer bias (averaged or per stop), and smoothed velocity and position backward through each drive segment.</p></li><li><span class="mono step-n">Step 6</span><h3>Results</h3><p>With wheel-speed stop detection, backward smoothing cut the VN-100's final horizontal error from 480.7 m to 1.5 m and the automotive IMU's from 537.6 m to 12.0 m, and ZUPT with per-stop bias brought the KVH from 22.4 m to 1.2 m. With IMU-only stop detection the same corrections helped far less: the best final errors were 115.6 m (VN-100), 36.5 m (automotive), and 12.8 m (KVH). Missed and false stops are what limit IMU-only correction, which is why a reliable stop signal such as wheel speed matters so much.</p></li></ol>
+  <h2 class="bd-title">Stop detection: IMU only vs. wheel speed</h2>
+  <div class="cmp-wrap"><table class="cmp"><thead><tr><th>IMU</th><th>Stops found, IMU only</th><th>Stops found, wheel speed</th><th>No correction</th><th>Best corrected, IMU-only stops</th><th>Best corrected, wheel-speed stops</th></tr></thead><tbody><tr><th scope="row">KVH 1750 (tactical)</th><td>4 of 8</td><td>8 of 8</td><td>22.4 m</td><td>12.8 m</td><td>1.2 m</td></tr><tr><th scope="row">VN-100 (industrial)</th><td>4 of 8</td><td>8 of 8</td><td>480.7 m</td><td>115.6 m</td><td>1.5 m</td></tr><tr><th scope="row">Vehicle IMU (automotive)</th><td>6 of 8</td><td>8 of 8</td><td>537.6 m</td><td>36.5 m</td><td>12.0 m</td></tr></tbody></table></div>
+  <p class="dim cmp-note">Final horizontal error vs. GPS truth. "Best corrected" is the lowest final error of the correction methods tested with that stop detector.</p>
+  <nav class="pager">
+    <a href="counter-uas.html"><span class="mono dim">← Previous</span>Counter-sUAS Detection &amp; Identification</a>
+    <a href="vision-navigation.html" class="r"><span class="mono dim">Next →</span>Vision-Based Ranging and Visual Odometry</a>
+  </nav>
+</main><footer class="foot"><span>Suman Uswatte · Mechanical Engineering · Auburn University</span><span class="mono">© 2027</span></footer>
+<script src="../js/site.js"></script>
+</body>
+</html>

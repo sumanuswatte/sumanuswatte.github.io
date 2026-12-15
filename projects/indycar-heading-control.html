@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autonomous IndyCar Heading Controller · Suman Uswatte</title>
+<meta name="description" content="Designed a steering controller for a simulated autonomous IndyCar. We modeled the steering actuator (a Maxon DC motor driving a rack and pinion) and the vehicle's lateral dynamics with a bicycle model, identified the actuator parameters from data, and designed a cascaded controller that steered the car around a full track in simulation.">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body><header class="topbar">
+  <a class="brand" href="../index.html"><span class="brand-mark">SU</span> Suman Uswatte</a>
+  <button class="menu" aria-label="Open menu" aria-expanded="false">Menu</button>
+  <nav class="links">
+    <a href="../index.html#about">About</a>
+    <a href="../index.html#experience">Experience</a>
+    <a href="../index.html#projects">Projects</a>
+    <a href="../index.html#skills">Skills</a>
+    <a href="../index.html#leadership">Leadership</a>
+    <a href="../index.html#contact">Contact</a>
+    <a class="ext" href="../Suman_Uswatte_Resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
+    <a class="ext" href="https://www.linkedin.com/in/suman-uswatte-11784b298" target="_blank" rel="noopener">LinkedIn ↗</a>
+  </nav>
+</header>
+<main class="proj">
+  <a class="back mono" href="../index.html#projects">← All projects</a>
+  <div class="card-top"><span class="tag status complete">Complete</span><span class="tag">Team project</span><span class="mono dim">P-04</span></div>
+  <h1>Autonomous IndyCar Heading Controller</h1>
+  <p class="ctx">MECH 3140 System Dynamics &amp; Controls · Auburn University · Nov 2025</p>
+  <p class="team mono dim">Team of four</p>
+  <div class="chips"><span class="chip">MATLAB</span><span class="chip">Bicycle Model</span><span class="chip">System Identification</span><span class="chip">Cascaded PD Control</span><span class="chip">Root Locus</span><span class="chip">Bode Analysis</span></div>
+  <div class="kf"><div><b>0%</b><span>Overshoot (spec &lt; 5%)</span></div><div><b>0.4 s</b><span>Settling time (spec 0.6 s)</span></div><div><b>22.5 m/s</b><span>Fastest stable lap speed</span></div><div><b>98%</b><span>System ID model fit</span></div></div>
+  <p class="lede">Designed a steering controller for a simulated autonomous IndyCar. We modeled the steering actuator (a Maxon DC motor driving a rack and pinion) and the vehicle's lateral dynamics with a bicycle model, identified the actuator parameters from data, and designed a cascaded controller that steered the car around a full track in simulation.</p>
+  
+  <div class="gallery"><figure><img src="../images/indycar-closed-loop.jpg" alt="Cascaded closed-loop block diagram: inner steering loop K2(s), outer heading loop K1(s)" loading="lazy"><figcaption>Cascaded closed-loop block diagram: inner steering loop K2(s), outer heading loop K1(s)</figcaption></figure><figure><img src="../images/indycar-sysid-fit.jpg" alt="Grey-box system ID: identified steering model vs. validation data (98% fit)" loading="lazy"><figcaption>Grey-box system ID: identified steering model vs. validation data (98% fit)</figcaption></figure><figure><img src="../images/indycar-inner-root-locus.jpg" alt="Inner-loop root locus used to tune the steering PD controller" loading="lazy"><figcaption>Inner-loop root locus used to tune the steering PD controller</figcaption></figure><figure><img src="../images/indycar-step-15ms.jpg" alt="Heading step response at 15 m/s: no overshoot, 0.4 s settling" loading="lazy"><figcaption>Heading step response at 15 m/s: no overshoot, 0.4 s settling</figcaption></figure><figure><img src="../images/indycar-sine-1hz.jpg" alt="Closed-loop tracking of a 1 Hz sinusoidal heading command" loading="lazy"><figcaption>Closed-loop tracking of a 1 Hz sinusoidal heading command</figcaption></figure><figure><img src="../images/indycar-fastest-lap.jpg" alt="Heading vs. time on the fastest simulated lap (22.5 m/s, 200 s)" loading="lazy"><figcaption>Heading vs. time on the fastest simulated lap (22.5 m/s, 200 s)</figcaption></figure><figure><img src="../images/indycar-track-22ms.jpg" alt="Simulated path around the track (MATLAB geoplot) on the fastest lap, 22.5 m/s" loading="lazy"><figcaption>Simulated path around the track (MATLAB geoplot) on the fastest lap, 22.5 m/s</figcaption></figure><figure><img src="../images/indycar-ncat.jpg" alt="Next step: simulated run on the NCAT test track at 15 m/s (MATLAB geoplot)" loading="lazy"><figcaption>Next step: simulated run on the NCAT test track at 15 m/s (MATLAB geoplot)</figcaption></figure><figure><img src="../images/indycar-laguna-seca.jpg" alt="Next step: simulated run at Laguna Seca at 15 m/s (MATLAB geoplot)" loading="lazy"><figcaption>Next step: simulated run at Laguna Seca at 15 m/s (MATLAB geoplot)</figcaption></figure></div>
+  <h2 class="bd-title">Step-by-step breakdown</h2>
+  <ol class="steps"><li><span class="mono step-n">Step 1</span><h3>Actuator model (midterm)</h3><p>Modeled a 24 V Maxon RE-30 motor with and without inductance, checked the time constant and no-load speed against the datasheet, added the gearhead, and designed a position controller validated against the provided simulation code.</p></li><li><span class="mono step-n">Step 2</span><h3>Vehicle dynamics</h3><p>Derived the lateral equations of motion from a bicycle model with front and rear tire cornering stiffness, then built transfer functions from steering angle to yaw rate and heading.</p></li><li><span class="mono step-n">Step 3</span><h3>System identification</h3><p>Corrected the midterm model and used grey-box system identification on steering step-test data to estimate the actuator's effective inertia and damping. The identified model matched the validation data with a 98% fit.</p></li><li><span class="mono step-n">Step 4</span><h3>Controller design</h3><p>A single high-order controller (PD plus several derivative terms) worked at first but broke down at speed, and a PDD outer loop crashed the car through noise amplification, so we switched to a cascaded design: a fast inner PD loop on steering angle and an outer PD loop on heading, tuned with root locus and checked with Bode plots.</p></li><li><span class="mono step-n">Step 5</span><h3>Validation</h3><p>At the 15 m/s design speed, the heading step response had no overshoot and settled in 0.4 s, beating the &lt; 5% overshoot and 0.6 s requirements. The loop also closely tracked a 1 Hz sinusoidal heading command, and step responses were checked at 8 and 65 m/s.</p></li><li><span class="mono step-n">Step 6</span><h3>Full-track simulation</h3><p>Raised speed until the car failed, studied the failure, retuned, and repeated. The fastest stable lap was 22.5 m/s (200 s), versus 271 s at 15 m/s. Limits came from integral windup, noise amplification, and solver time step.</p></li><li><span class="mono step-n">Step 7</span><h3>Next steps &amp; improvements</h3><p>Ran the same controller on two new tracks at 15 m/s, the NCAT test track and Laguna Seca, to see how it handles different corner layouts. The next design changes would target the limits found on the oval: anti-windup on the integral term, gains retuned to reduce noise amplification, and faster correction for the shorter reaction time at higher speeds. <mark class="todo">[Add: your own ideas for improving the design]</mark></p></li></ol>
+  
+  <nav class="pager">
+    <a href="vision-navigation.html"><span class="mono dim">← Previous</span>Vision-Based Ranging and Visual Odometry</a>
+    <a href="bubble-wash-rework.html" class="r"><span class="mono dim">Next →</span>Bubble Wash Rework Process</a>
+  </nav>
+</main><footer class="foot"><span>Suman Uswatte · Mechanical Engineering · Auburn University</span><span class="mono">© 2027</span></footer>
+<script src="../js/site.js"></script>
+</body>
+</html>

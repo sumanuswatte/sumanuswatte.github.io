@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dry-Contact Slider Bearing Design · Suman Uswatte</title>
+<meta name="description" content="Designed a 3D-printed PLA slider bearing to slide unassisted down an 8 ft aluminum track tilted at 22.5°, then predicted its travel time three ways: an analytical contact-mechanics model, a SolidWorks motion study, and timed experiments. The final textured-base design cut the kinetic friction coefficient to 0.124, about half that of the earlier designs, and the three predictions landed within about 8% of each other.">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body><header class="topbar">
+  <a class="brand" href="../index.html"><span class="brand-mark">SU</span> Suman Uswatte</a>
+  <button class="menu" aria-label="Open menu" aria-expanded="false">Menu</button>
+  <nav class="links">
+    <a href="../index.html#about">About</a>
+    <a href="../index.html#experience">Experience</a>
+    <a href="../index.html#projects">Projects</a>
+    <a href="../index.html#skills">Skills</a>
+    <a href="../index.html#leadership">Leadership</a>
+    <a href="../index.html#contact">Contact</a>
+    <a class="ext" href="../Suman_Uswatte_Resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
+    <a class="ext" href="https://www.linkedin.com/in/suman-uswatte-11784b298" target="_blank" rel="noopener">LinkedIn ↗</a>
+  </nav>
+</header>
+<main class="proj">
+  <a class="back mono" href="../index.html#projects">← All projects</a>
+  <div class="card-top"><span class="tag status complete">Complete</span><span class="tag">Team project</span><span class="mono dim">P-11</span></div>
+  <h1>Dry-Contact Slider Bearing Design</h1>
+  <p class="ctx">MECH 5230 Tribology · Auburn University · Oct – Dec 2026</p>
+  <p class="team mono dim">Team of four</p>
+  <div class="chips"><span class="chip">Tribology</span><span class="chip">Contact Mechanics</span><span class="chip">Bowden-Tabor Friction</span><span class="chip">SolidWorks Motion</span><span class="chip">3D Printing</span><span class="chip">Excel</span></div>
+  <div class="kf"><div><b>0.124</b><span>Final kinetic friction coefficient</span></div><div><b>1.47 s</b><span>Analytical prediction</span></div><div><b>1.35 s</b><span>SolidWorks prediction</span></div><div><b>1.36 s</b><span>Experimental estimate</span></div></div>
+  <p class="lede">Designed a 3D-printed PLA slider bearing to slide unassisted down an 8 ft aluminum track tilted at 22.5°, then predicted its travel time three ways: an analytical contact-mechanics model, a SolidWorks motion study, and timed experiments. The final textured-base design cut the kinetic friction coefficient to 0.124, about half that of the earlier designs, and the three predictions landed within about 8% of each other.</p>
+  
+  <div class="gallery"><figure><img src="../images/trib-design-iterations.jpg" alt="Three bearing design iterations" loading="lazy"><figcaption>Three bearing design iterations</figcaption></figure><figure><img src="../images/trib-final-bearing.jpg" alt="Final design: side profile and textured base of raised pads" loading="lazy"><figcaption>Final design: side profile and textured base of raised pads</figcaption></figure><figure><img src="../images/trib-sim-vs-exp.jpg" alt="SolidWorks simulation vs. experiment (scaled to the 8 ft track), seconds" loading="lazy"><figcaption>SolidWorks simulation vs. experiment (scaled to the 8 ft track), seconds</figcaption></figure><figure><img src="../images/trib-rayleigh-baseline.jpg" alt="Ideal Rayleigh step bearing used as the simulation baseline" loading="lazy"><figcaption>Ideal Rayleigh step bearing used as the simulation baseline</figcaption></figure></div>
+  <h2 class="bd-title">Step-by-step breakdown</h2>
+  <ol class="steps"><li><span class="mono step-n">Step 1</span><h3>Objective &amp; constraints</h3><p>Design a bearing that slides, without rolling, down an 8 ft aluminum track (Rq 0.4 µm) tilted at 22.5°, inside a 0.5 in by 0.75 in channel, under 0.5 kg, and predict its travel time using a dry-contact friction model.</p></li><li><span class="mono step-n">Step 2</span><h3>Analytical model</h3><p>Estimated the real contact area from the normal load and PLA hardness, applied the Bowden-Tabor junction shear model to get a friction coefficient of about 0.167, and used a force balance and constant-acceleration kinematics to predict a 1.47 s run. The model was built in Excel so material, geometry, and friction inputs update the prediction automatically.</p></li><li><span class="mono step-n">Step 3</span><h3>Simulation baseline</h3><p>Modeled the test ramp in SolidWorks and ran motion studies, starting with an ideal Rayleigh step bearing (step-length ratio 2.588) as a baseline, with friction applied as a constant opposing force.</p></li><li><span class="mono step-n">Step 4</span><h3>Design iterations</h3><p>Bearing 1 was a teardrop body with a curved cutout, printed with variable layer height. Bearing 2 moved to a more elliptical body with the cutout removed and higher infill for mass. Bearing 3 enlarged the base and added a grid of small raised pads to cut the real contact area while spreading the mass evenly.</p></li><li><span class="mono step-n">Step 5</span><h3>Testing</h3><p>Ran five timed trials of each bearing on a 34 to 36 in test track. Bearing 3 averaged 0.81 s over 34 in, giving a kinetic friction coefficient of 0.124, versus 0.283 and 0.250 for the first two designs.</p></li><li><span class="mono step-n">Step 6</span><h3>Results &amp; takeaways</h3><p>The analytical model (1.474 s), SolidWorks (1.35 s), and the experimental estimate (1.36 s) agreed closely. The ideal Rayleigh step geometry offered little advantage in dry contact; surface texture and material pairing mattered more. Because the bearing accelerates the whole way, travel time scales with the square root of distance, so linear scaling from the short track overstated full-track time by about 60%.</p></li></ol>
+  
+  <nav class="pager">
+    <a href="bike-power-meter.html"><span class="mono dim">← Previous</span>Crank-Arm Bicycle Power Meter Design</a>
+    <a href="alwayslevel.html" class="r"><span class="mono dim">Next →</span>AlwaysLevel Self-Leveling Wheelchair</a>
+  </nav>
+</main><footer class="foot"><span>Suman Uswatte · Mechanical Engineering · Auburn University</span><span class="mono">© 2027</span></footer>
+<script src="../js/site.js"></script>
+</body>
+</html>

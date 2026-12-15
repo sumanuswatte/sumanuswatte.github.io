@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automated Chamber Storage Locker · Suman Uswatte</title>
+<meta name="description" content="Chamber rebuilds and the parts used for them were tracked on paper, and the forms often went unfilled, so nobody could reliably say when a chamber was rebuilt, what parts went into it, or who did the work. I designed and built, on my own, a badge-controlled parts locker that logs every rebuild automatically. It is now in use on the plant floor.">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body><header class="topbar">
+  <a class="brand" href="../index.html"><span class="brand-mark">SU</span> Suman Uswatte</a>
+  <button class="menu" aria-label="Open menu" aria-expanded="false">Menu</button>
+  <nav class="links">
+    <a href="../index.html#about">About</a>
+    <a href="../index.html#experience">Experience</a>
+    <a href="../index.html#projects">Projects</a>
+    <a href="../index.html#skills">Skills</a>
+    <a href="../index.html#leadership">Leadership</a>
+    <a href="../index.html#contact">Contact</a>
+    <a class="ext" href="../Suman_Uswatte_Resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
+    <a class="ext" href="https://www.linkedin.com/in/suman-uswatte-11784b298" target="_blank" rel="noopener">LinkedIn ↗</a>
+  </nav>
+</header>
+<main class="proj">
+  <a class="back mono" href="../index.html#projects">← All projects</a>
+  <div class="card-top"><span class="tag status complete">Complete</span><span class="tag">Co-op project</span><span class="mono dim">P-09</span></div>
+  <h1>Automated Chamber Storage Locker</h1>
+  <p class="ctx">Freudenberg-NOK · Jul 2026 – Aug 2026</p>
+  <p class="team mono dim">Worked with maintenance and project engineers, IT, and plant management</p>
+  <div class="chips"><span class="chip">Raspberry Pi</span><span class="chip">Python</span><span class="chip">Barcode Scanning</span><span class="chip">Database</span><span class="chip">SharePoint</span><span class="chip">Solenoid Locks</span><span class="chip">Relay Control</span><span class="chip">Wiring</span></div>
+  <div class="kf"><div><b>In use</b><span>On the plant floor</span></div><div><b>Paper → digital</b><span>Rebuild and parts tracking</span></div><div><b>2 scans</b><span>Badge in and out per rebuild</span></div><div><b>Solo build</b><span>Database, wiring, and cabinet</span></div></div>
+  <p class="lede">Chamber rebuilds and the parts used for them were tracked on paper, and the forms often went unfilled, so nobody could reliably say when a chamber was rebuilt, what parts went into it, or who did the work. I designed and built, on my own, a badge-controlled parts locker that logs every rebuild automatically. It is now in use on the plant floor.</p>
+  
+  <div class="gallery"><figure><img src="../images/locker-components.jpg" alt="Components before assembly: barcode scanner, Raspberry Pi, relay, solenoid strike, and enclosure" loading="lazy"><figcaption>Components before assembly: barcode scanner, Raspberry Pi, relay, solenoid strike, and enclosure</figcaption></figure><figure><img src="../images/locker-prototype.jpg" alt="Bench prototype: Pi and relay in the enclosure driving the solenoid strike, with the LCD reading "Ready To Scan"" loading="lazy"><figcaption>Bench prototype: Pi and relay in the enclosure driving the solenoid strike, with the LCD reading "Ready To Scan"</figcaption></figure></div>
+  <h2 class="bd-title">Step-by-step breakdown</h2>
+  <ol class="steps"><li><span class="mono step-n">Step 1</span><h3>Problem</h3><p>Rebuilds were logged on paper forms that were not always filled out, and parts were often taken without being recorded. The plant needed to know when each chamber was rebuilt, which parts were used, and who did the rebuild.</p></li><li><span class="mono step-n">Step 2</span><h3>Operator workflow</h3><p>The operator scans their badge and the door unlocks. They take the parts they need, scan each one, and close the door. When the rebuild is done, they scan their badge again and return any unused parts. The system logs the person, the chamber type, the parts used, and how long the rebuild took.</p></li><li><span class="mono step-n">Step 3</span><h3>Hardware</h3><p>Built everything myself: wired a Raspberry Pi to a barcode scanner, a solenoid door strike through a relay, a buzzer, and an LCD status display, and modified a metal cabinet to hold the electronics and locking system. The finished system met the plant's safety standards.</p></li><li><span class="mono step-n">Step 4</span><h3>Software &amp; database</h3><p>Wrote the Python control software and built the database behind it. The hardware stayed the same across versions while the software was revised, with the biggest challenge being getting the Pi to post its records to a SharePoint list.</p></li><li><span class="mono step-n">Step 5</span><h3>Plant integration</h3><p>Worked closely with IT to get the Pi onto the plant network and writing to SharePoint, adding automated notifications and weekly summaries so managers can track rebuild times, parts usage, and operator progress.</p></li><li><span class="mono step-n">Step 6</span><h3>Results</h3><p>The locker is in use on the floor and has replaced the paper process, giving the plant a reliable record of who rebuilt each chamber, when, how long it took, and what parts were used.</p></li></ol>
+  
+  <nav class="pager">
+    <a href="ascension-racing.html"><span class="mono dim">← Previous</span>Ascension Racing Systems Components</a>
+    <a href="bike-power-meter.html" class="r"><span class="mono dim">Next →</span>Crank-Arm Bicycle Power Meter Design</a>
+  </nav>
+</main><footer class="foot"><span>Suman Uswatte · Mechanical Engineering · Auburn University</span><span class="mono">© 2027</span></footer>
+<script src="../js/site.js"></script>
+</body>
+</html>

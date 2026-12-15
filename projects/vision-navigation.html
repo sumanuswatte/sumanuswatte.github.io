@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vision-Based Ranging and Visual Odometry · Suman Uswatte</title>
+<meta name="description" content="Two ways to navigate with a single forward-facing camera on an autonomous Lincoln MKZ, scored against GPS truth. First, estimating the range to a lead vehicle from its bounding-box height, comparing a calibrated pinhole camera model, polynomial fits, and small neural networks. Second, monocular visual odometry: ORB features matched frame to frame, relative pose recovered from the essential matrix, and scale taken from wheel speed, tracked around a loop.">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body><header class="topbar">
+  <a class="brand" href="../index.html"><span class="brand-mark">SU</span> Suman Uswatte</a>
+  <button class="menu" aria-label="Open menu" aria-expanded="false">Menu</button>
+  <nav class="links">
+    <a href="../index.html#about">About</a>
+    <a href="../index.html#experience">Experience</a>
+    <a href="../index.html#projects">Projects</a>
+    <a href="../index.html#skills">Skills</a>
+    <a href="../index.html#leadership">Leadership</a>
+    <a href="../index.html#contact">Contact</a>
+    <a class="ext" href="../Suman_Uswatte_Resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
+    <a class="ext" href="https://www.linkedin.com/in/suman-uswatte-11784b298" target="_blank" rel="noopener">LinkedIn ↗</a>
+  </nav>
+</header>
+<main class="proj">
+  <a class="back mono" href="../index.html#projects">← All projects</a>
+  <div class="card-top"><span class="tag status complete">Complete</span><span class="tag">Course project</span><span class="mono dim">P-03</span></div>
+  <h1>Vision-Based Ranging and Visual Odometry</h1>
+  <p class="ctx">Navigation &amp; Guidance Systems · Auburn University · Nov 2026 – Dec 2026</p>
+  <p class="team mono dim">Solo course project</p>
+  <div class="chips"><span class="chip">MATLAB</span><span class="chip">Computer Vision</span><span class="chip">Pinhole Camera Model</span><span class="chip">Neural Networks</span><span class="chip">ORB Features</span><span class="chip">Visual Odometry</span></div>
+  <div class="kf"><div><b>~1.1 m</b><span>Pinhole range RMS error, test drives</span></div><div><b>0.62 m</b><span>Best learned-model RMS (lane change)</span></div><div><b>2.7 m</b><span>VO final error, 1.4% of distance</span></div><div><b>2.4 m</b><span>VO RMS distance to GPS path</span></div></div>
+  <p class="lede">Two ways to navigate with a single forward-facing camera on an autonomous Lincoln MKZ, scored against GPS truth. First, estimating the range to a lead vehicle from its bounding-box height, comparing a calibrated pinhole camera model, polynomial fits, and small neural networks. Second, monocular visual odometry: ORB features matched frame to frame, relative pose recovered from the essential matrix, and scale taken from wheel speed, tracked around a loop.</p>
+  
+  <div class="gallery"><figure><img src="../images/vnav-calibration.jpg" alt="Calibration curve: pinhole range vs. GPS truth" loading="lazy"><figcaption>Calibration curve: pinhole range vs. GPS truth</figcaption></figure><figure><img src="../images/vnav-range-methods.jpg" alt="GPS truth vs. pinhole and polynomial range estimates, stop-and-go test" loading="lazy"><figcaption>GPS truth vs. pinhole and polynomial range estimates, stop-and-go test</figcaption></figure><figure><img src="../images/vnav-orb-features.jpg" alt="ORB features detected above the hood region of interest" loading="lazy"><figcaption>ORB features detected above the hood region of interest</figcaption></figure><figure><img src="../images/vnav-inlier-matches.jpg" alt="Feature matches between frames after MSAC: 461 of 468 inliers" loading="lazy"><figcaption>Feature matches between frames after MSAC: 461 of 468 inliers</figcaption></figure><figure><img src="../images/vnav-vo-vs-gps.jpg" alt="Visual odometry paths vs. GPS truth for each frame step and model" loading="lazy"><figcaption>Visual odometry paths vs. GPS truth for each frame step and model</figcaption></figure><figure><img src="../images/vnav-vo-map.jpg" alt="Best visual odometry run (20 frame step) vs. GPS on the map" loading="lazy"><figcaption>Best visual odometry run (20 frame step) vs. GPS on the map</figcaption></figure></div>
+  <h2 class="bd-title">Step-by-step breakdown</h2>
+  <ol class="steps"><li><span class="mono step-n">Step 1</span><h3>Data</h3><p>Used 28,785 training samples (5.5 to 62.2 m range) from five drives and two unseen test drives, a stop-and-go run (6 to 37 m) and a double lane change (10 to 22 m), with GPS-based range between the two vehicles as truth.</p></li><li><span class="mono step-n">Step 2</span><h3>Pinhole range model</h3><p>Modeled range as focal length times vehicle height over box height, plus the antenna offset, using the calibrated camera (f_y = 606.3 px) and the 1.68 m lead-vehicle height. RMS error was 1.03 m and 1.13 m on the two test drives. Range error per pixel of box error grows with the square of range, from 0.10 m at 10 m to 3.53 m at 60 m.</p></li><li><span class="mono step-n">Step 3</span><h3>Learned range models</h3><p>Fit polynomials in 1/h (orders 1 to 7) and trained 24 neural-network configurations across four input sets and six hidden-layer sizes, two seeds each. The simplest models generalized best: the top network was a single neuron on 1/h, and on the lane-change drive both it and the first-order fit reached 0.62 m RMS versus 1.13 m for the pinhole model.</p></li><li><span class="mono step-n">Step 4</span><h3>Features &amp; relative pose</h3><p>Detected ORB features with a region of interest that removes the hood (13,197 in the first image), matched them between frames with MSAC outlier rejection (461 of 468 inliers), and recovered the camera's relative rotation and translation from the essential matrix.</p></li><li><span class="mono step-n">Step 5</span><h3>Visual odometry loop</h3><p>Chained relative poses every N frames, scaled each step by the distance from wheel speed (upsampled from 10 Hz to the 60 Hz images), and fell back to straight-ahead motion when a pose was not trustworthy. Compared a forward-motion model and an estimated-translation model at 10, 15, and 20 frame steps.</p></li><li><span class="mono step-n">Step 6</span><h3>Results</h3><p>On the roughly 186 m GPS loop, the forward-motion model with a 20 frame step finished 2.7 m from the GPS endpoint, 1.4% of the distance driven, with a 2.4 m RMS distance to the GPS path. The estimated-translation model drifted 22 to 28 m.</p></li></ol>
+  
+  <nav class="pager">
+    <a href="gnss-denied-navigation.html"><span class="mono dim">← Previous</span>IMU Bias Estimation for GNSS-Denied Navigation</a>
+    <a href="indycar-heading-control.html" class="r"><span class="mono dim">Next →</span>Autonomous IndyCar Heading Controller</a>
+  </nav>
+</main><footer class="foot"><span>Suman Uswatte · Mechanical Engineering · Auburn University</span><span class="mono">© 2027</span></footer>
+<script src="../js/site.js"></script>
+</body>
+</html>
